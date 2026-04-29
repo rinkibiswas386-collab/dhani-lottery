@@ -1,0 +1,85 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user balance, referral data, and profile info.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "balance": { "type": "number" },
+        "winningBalance": { "type": "number" },
+        "referralCode": { "type": "string" },
+        "referrerId": { "type": "string" },
+        "inviteCode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "phoneNumber", "balance", "winningBalance", "referralCode"]
+    },
+    "Game": {
+      "title": "Game Record",
+      "description": "Stores results for each drawing period.",
+      "type": "object",
+      "properties": {
+        "period": { "type": "string" },
+        "type": { "type": "string", "enum": ["1m", "3m", "5m"] },
+        "result": { "type": "number" },
+        "color": { "type": "string" },
+        "size": { "type": "string" },
+        "status": { "type": "string", "enum": ["drawing", "finalized"] },
+        "startTime": { "type": "string", "format": "date-time" },
+        "endTime": { "type": "string", "format": "date-time" }
+      },
+      "required": ["period", "type", "status", "startTime"]
+    },
+    "Bet": {
+      "title": "Bet Record",
+      "description": "User bets on game outcomes.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "gameId": { "type": "string" },
+        "period": { "type": "string" },
+        "gameType": { "type": "string" },
+        "amount": { "type": "number" },
+        "selection": { "type": "string" },
+        "selectionType": { "type": "string", "enum": ["number", "color", "size"] },
+        "status": { "type": "string", "enum": ["pending", "won", "lost"] },
+        "winAmount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "gameId", "amount", "selection", "selectionType", "status"]
+    },
+    "Transaction": {
+      "title": "Transaction Record",
+      "description": "Financial logs for deposits, withdrawals, and commissions.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "amount": { "type": "number" },
+        "type": { "type": "string", "enum": ["deposit", "withdrawal", "bet", "win", "commission"] },
+        "status": { "type": "string", "enum": ["pending", "completed", "failed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "amount", "type", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile data."
+    },
+    "/games/{gameId}": {
+      "schema": "Game",
+      "description": "Draw results for all game modes."
+    },
+    "/bets/{betId}": {
+      "schema": "Bet",
+      "description": "Individual user bets."
+    },
+    "/transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "Financial ledger."
+    }
+  }
+}
